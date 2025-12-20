@@ -113,3 +113,22 @@ stages:
       hash: md5
       md5: 3c20d934f1d0b495cc062633da4e43b1
       size: 58947882
+  evaluation:
+    cmd: python src/models/evaluation.py
+    deps:
+    - path: data/processed/test_processed.csv
+      hash: md5
+      md5: 2519c7291782edca74e688cc944df5b9
+      size: 1089313
+    - path: data/processed/train_processed.csv
+      hash: md5
+      md5: 0d2f47751596e1c0f6bffbf7bb582a07
+      size: 4329420
+    - path: models/model.joblib
+      hash: md5
+      md5: a4fa00b8f30841a549e87a6da2f1e33c
+      size: 58958936
+    - path: src/models/evaluation.py
+      hash: md5
+      md5: c08e69da8ac88964bd429b694e9cf71c
+      size: 3991

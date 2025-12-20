@@ -46,10 +46,10 @@ stages:
 
 
 
-  # evaluation:
-  #   cmd: python src/models/evaluation.py
-  #   deps:
-  #   - src/models/evaluation.py
-  #   - data/processed/train_trans.csv
-  #   - data/processed/test_trans.csv
-  #   - models/model.joblib
+  evaluation:
+    cmd: python src/models/evaluation.py
+    deps:
+    - src/models/evaluation.py
+    - data/processed/train_processed.csv
+    - data/processed/test_processed.csv
+    - models/model.joblib
