@@ -8,7 +8,7 @@ if defined _OLD_CODEPAGE (
     "%SystemRoot%\System32\chcp.com" 65001 > nul
 )
 
-set "VIRTUAL_ENV=D:\CAMPUSX\Machine Learning\Projects\Swiggy Delivery Time\swiggy-delivery-time-prediction\swiggyenv"
+set "VIRTUAL_ENV=D:\CAMPUSX\Machine Learning\Projects\swiggy-delivery-time-prediction\swiggyenv"
 
 if not defined PROMPT set PROMPT=$P$G
 

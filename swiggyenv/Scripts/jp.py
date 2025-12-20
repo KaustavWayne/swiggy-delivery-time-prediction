@@ -1,4 +1,4 @@
-#!D:\CAMPUSX\Machine Learning\Projects\Swiggy Delivery Time\swiggy-delivery-time-prediction\swiggyenv\Scripts\python.exe
+#!D:\CAMPUSX\Machine Learning\Projects\swiggy-delivery-time-prediction\swiggyenv\Scripts\python.exe
 
 import sys
 import json
