@@ -1,4 +1,4 @@
-name: Build, Push & Deploy to NEW Hugging Face Space
+name: Build, Push & Deploy to Hugging Face Space
 
 on:
   push:
@@ -36,11 +36,11 @@ jobs:
         tags: kaustavwayne/swiggy-delivery-time-api:latest
 
     # -------------------------
-    # Deploy to NEW Hugging Face Space
+    # Deploy to EXISTING HF Space
     # -------------------------
-    - name: Clone NEW Hugging Face Space repo (authenticated)
+    - name: Clone Hugging Face Space repo
       run: |
-        git clone https://dystopiareloaded7:${{ secrets.HF_TOKEN }}@huggingface.co/spaces/dystopiareloaded7/swiggy-delivery-time-api-cicd hf-space
+        git clone https://dystopiareloaded7:${{ secrets.HF_TOKEN }}@huggingface.co/spaces/dystopiareloaded7/Swiggy-delivery-time-prediction hf-space
 
     - name: Trigger Hugging Face Space rebuild
       run: |
@@ -50,7 +50,7 @@ jobs:
 
         mkdir -p .deploy
         TIMESTAMP=$(date -u +"%Y-%m-%dT%H-%M-%SZ")
-        echo "Deployed via CI at $TIMESTAMP" > .deploy/$TIMESTAMP.txt
+        echo "Deploy $TIMESTAMP" > .deploy/$TIMESTAMP.txt
 
         git add .deploy
         git commit -m "ci: deploy $TIMESTAMP"
