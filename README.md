@@ -1,10 +1,17 @@
 # 🚴 Swiggy Delivery Time Prediction — End-to-End MLOps System
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Swiggy-orange?style=for-the-badge&logo=swiggy&logoColor=white" width="300"/>
-  <img src="https://img.shields.io/badge/FastAPI-Live-green?style=for-the-badge&logo=fastapi" width="300"/>
-  <img src="https://img.shields.io/badge/MLOps-DVC%20%7C%20MLflow-blue?style=for-the-badge" width="300" />
+  <img src="https://img.shields.io/badge/Swiggy-Delivery_Time_Prediction-orange?style=for-the-badge&logo=swiggy&logoColor=white" alt="Swiggy Delivery Time Prediction" width="500">
 </p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/FastAPI-Live-green?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI">
+  <img src="https://img.shields.io/badge/Machine_Learning-Regression-blue?style=for-the-badge&logo=scikit-learn&logoColor=white" alt="Machine Learning">
+  <img src="https://img.shields.io/badge/MLOps-DVC%20%7C%20MLflow-purple?style=for-the-badge" alt="MLOps">
+  <img src="https://img.shields.io/badge/Docker-Containerized-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker">
+  <img src="https://img.shields.io/badge/HuggingFace-Spaces-yellow?style=for-the-badge&logo=huggingface&logoColor=black" alt="Hugging Face">
+</p>
+
 
 
 An end-to-end **production-grade machine learning system** that predicts food delivery time (in minutes) using real-world logistics data.  
