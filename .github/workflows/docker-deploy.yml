@@ -1,4 +1,4 @@
-name: Build, Push & Deploy to Hugging Face Space
+name: Build, Push & Deploy to Hugging Face Space (Auto Dockerfile)
 
 on:
   push:
@@ -10,9 +10,15 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+    # -------------------------
+    # Checkout source repo
+    # -------------------------
     - name: Checkout code
       uses: actions/checkout@v4
 
+    # -------------------------
+    # Docker build & push
+    # -------------------------
     - name: Set up Docker Buildx
       uses: docker/setup-buildx-action@v3
 
@@ -29,10 +35,37 @@ jobs:
         push: true
         tags: kaustavwayne/swiggy-delivery-time-api:latest
 
+    # -------------------------
+    # Clone Hugging Face Space
+    # -------------------------
     - name: Clone Hugging Face Space repo
       run: |
         git clone https://dystopiareloaded7:${{ secrets.HF_TOKEN }}@huggingface.co/spaces/dystopiareloaded7/swiggy-delivery-time-pred-api hf-space
 
+    # -------------------------
+    # Create / Update Dockerfile & README
+    # -------------------------
+    - name: Prepare Hugging Face Space files
+      run: |
+        cd hf-space
+
+        # Dockerfile (always overwrite to keep in sync)
+        cat <<EOF > Dockerfile
+        FROM kaustavwayne/swiggy-delivery-time-api:latest
+        EXPOSE 7860
+        EOF
+
+        # README with HF Docker metadata
+        cat <<EOF > README.md
+        ---
+        sdk: docker
+        app_port: 7860
+        ---
+        EOF
+
+    # -------------------------
+    # Commit & trigger rebuild
+    # -------------------------
     - name: Trigger Hugging Face Space rebuild
       run: |
         cd hf-space
@@ -41,8 +74,8 @@ jobs:
 
         mkdir -p .deploy
         TIMESTAMP=$(date -u +"%Y-%m-%dT%H-%M-%SZ")
-        echo "Deploy $TIMESTAMP" > .deploy/$TIMESTAMP.txt
+        echo "CI deploy at $TIMESTAMP" > .deploy/$TIMESTAMP.txt
 
-        git add .deploy
-        git commit -m "ci: deploy $TIMESTAMP"
+        git add Dockerfile README.md .deploy
+        git commit -m "ci: deploy $TIMESTAMP" || echo "No changes to commit"
         git push
