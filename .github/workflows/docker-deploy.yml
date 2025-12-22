@@ -40,7 +40,7 @@ jobs:
     # -------------------------
     - name: Clone Hugging Face Space repo
       run: |
-        git clone https://dystopiareloaded7:${{ secrets.HF_TOKEN }}@huggingface.co/spaces/dystopiareloaded7/Swiggy-delivery-time-prediction hf-space
+        git clone https://dystopiareloaded7:${{ secrets.HF_TOKEN }}@huggingface.co/spaces/dystopiareloaded7/swiggy-delivery-time-pred-api hf-space
 
     - name: Trigger Hugging Face Space rebuild
       run: |
