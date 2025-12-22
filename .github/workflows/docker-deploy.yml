@@ -36,26 +36,22 @@ jobs:
         tags: kaustavwayne/swiggy-delivery-time-api:latest
 
     # -------------------------
-    # Deploy to NEW HF Space
+    # Deploy to NEW Hugging Face Space
     # -------------------------
-    - name: Clone NEW Hugging Face Space repo
+    - name: Clone NEW Hugging Face Space repo (authenticated)
       run: |
-        git clone https://huggingface.co/spaces/dystopiareloaded7/swiggy-delivery-time-api-cicd hf-space
+        git clone https://dystopiareloaded7:${{ secrets.HF_TOKEN }}@huggingface.co/spaces/dystopiareloaded7/swiggy-delivery-time-api-cicd hf-space
 
-    - name: Configure Hugging Face auth
+    - name: Trigger Hugging Face Space rebuild
       run: |
         cd hf-space
         git config user.email "ci-bot@github.com"
         git config user.name "github-actions"
-        git remote set-url origin https://user:${{ secrets.HF_TOKEN }}@huggingface.co/spaces/dystopiareloaded7/swiggy-delivery-time-api-cicd
 
-    - name: Trigger Space rebuild
-      run: |
-        cd hf-space
         mkdir -p .deploy
         TIMESTAMP=$(date -u +"%Y-%m-%dT%H-%M-%SZ")
         echo "Deployed via CI at $TIMESTAMP" > .deploy/$TIMESTAMP.txt
+
         git add .deploy
         git commit -m "ci: deploy $TIMESTAMP"
         git push
-
