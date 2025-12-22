@@ -10,15 +10,9 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    # -------------------------
-    # Checkout source repo
-    # -------------------------
     - name: Checkout code
       uses: actions/checkout@v4
 
-    # -------------------------
-    # Docker build & push
-    # -------------------------
     - name: Set up Docker Buildx
       uses: docker/setup-buildx-action@v3
 
@@ -35,9 +29,6 @@ jobs:
         push: true
         tags: kaustavwayne/swiggy-delivery-time-api:latest
 
-    # -------------------------
-    # Deploy to EXISTING HF Space
-    # -------------------------
     - name: Clone Hugging Face Space repo
       run: |
         git clone https://dystopiareloaded7:${{ secrets.HF_TOKEN }}@huggingface.co/spaces/dystopiareloaded7/swiggy-delivery-time-pred-api hf-space
