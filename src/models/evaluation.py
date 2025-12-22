@@ -19,7 +19,6 @@ dagshub.init(
 mlflow.set_tracking_uri(
     "https://dagshub.com/KaustavWayne/swiggy-delivery-time-prediction.mlflow"
 )
-
 mlflow.set_experiment("DVC Pipeline")
 
 TARGET = "time_taken"
@@ -29,12 +28,12 @@ TARGET = "time_taken"
 # ---------------------------
 logger = logging.getLogger("model_evaluation")
 logger.setLevel(logging.INFO)
-
 handler = logging.StreamHandler()
 handler.setFormatter(
     logging.Formatter("%(asctime)s - %(name)s - %(levelname)s - %(message)s")
 )
 logger.addHandler(handler)
+
 
 # ---------------------------
 # Utils
@@ -52,6 +51,7 @@ def make_X_y(df: pd.DataFrame):
 def load_model(path: Path):
     return joblib.load(path)
 
+
 # ---------------------------
 # Main
 # ---------------------------
@@ -63,29 +63,31 @@ if __name__ == "__main__":
     test_path = root / "data" / "processed" / "test_processed.csv"
     model_path = root / "models" / "model.joblib"
 
-    # load data
+    stacking_path = root / "models" / "stacking_regressor.joblib"
+    transformer_path = root / "models" / "power_transformer.joblib"
+    preprocessor_path = root / "models" / "preprocessor.joblib"
+
+    # Load data
     train_df = load_data(train_path)
     test_df = load_data(test_path)
-    logger.info("Train & test data loaded")
 
     X_train, y_train = make_X_y(train_df)
     X_test, y_test = make_X_y(test_df)
 
-    # load model
+    # Load model
     model = load_model(model_path)
     logger.info("Model loaded")
 
-    # predictions
+    # Predictions
     y_train_pred = model.predict(X_train)
     y_test_pred = model.predict(X_test)
 
-    # metrics
+    # Metrics
     train_mae = mean_absolute_error(y_train, y_train_pred)
     test_mae = mean_absolute_error(y_test, y_test_pred)
     train_r2 = r2_score(y_train, y_train_pred)
     test_r2 = r2_score(y_test, y_test_pred)
 
-    # cross-validation
     cv_scores = cross_val_score(
         model,
         X_train,
@@ -99,51 +101,32 @@ if __name__ == "__main__":
     # ---------------------------
     # MLflow logging
     # ---------------------------
-    with mlflow.start_run():
+    with mlflow.start_run() as run:
 
-        mlflow.set_tag(
-            "model",
-            "StackingRegressor + TransformedTargetRegressor"
-        )
+        # 👇 THIS REPLACES REGISTRY STAGES
+        mlflow.set_tag("stage", "staging")
+        mlflow.set_tag("model_type", "StackingRegressor + TTR")
 
-        # 🔑 SAFE use of model.get_params()
-        model_params = model.get_params()
+        mlflow.log_metrics({
+            "train_mae": train_mae,
+            "test_mae": test_mae,
+            "train_r2": train_r2,
+            "test_r2": test_r2,
+            "mean_cv_mae": mean_cv
+        })
 
-        filtered_params = {
-            "cv": model_params.get("regressor__cv"),
-            "meta_model": type(
-                model_params.get("regressor__final_estimator")
-            ).__name__,
-            "base_models": "RandomForest + LightGBM"
-        }
-
-        mlflow.log_params(filtered_params)
-
-        # metrics
-        mlflow.log_metric("train_mae", train_mae)
-        mlflow.log_metric("test_mae", test_mae)
-        mlflow.log_metric("train_r2", train_r2)
-        mlflow.log_metric("test_r2", test_r2)
-        mlflow.log_metric("mean_cv_mae", mean_cv)
-
-        # individual CV scores
-        for i, score in enumerate(-cv_scores):
-            mlflow.log_metric(f"cv_fold_{i}", score)
-
-        # log datasets
-        mlflow.log_input(
-            mlflow.data.from_pandas(train_df, targets=TARGET),
-            context="training"
-        )
-        mlflow.log_input(
-            mlflow.data.from_pandas(test_df, targets=TARGET),
-            context="validation"
-        )
-
-        # log model
+        # Log model (MLflow 3.x correct way)
         mlflow.sklearn.log_model(
-            model,
-            artifact_path="model"
+            sk_model=model,
+            name="delivery_time_predictor",
+            input_example=X_test.iloc[:5]
         )
 
-        logger.info("MLflow logging completed")
+        # Extra artifacts
+        mlflow.log_artifact(stacking_path)
+        mlflow.log_artifact(transformer_path)
+        mlflow.log_artifact(preprocessor_path)
+
+        logger.info(
+            f"Run {run.info.run_id} logged as STAGING model"
+        )
