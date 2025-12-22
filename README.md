@@ -1,7 +1,7 @@
 # 🚴 Swiggy Delivery Time Prediction — End-to-End MLOps System
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Swiggy-orange?style=for-the-badge&logo=swiggy&logoColor=white" />
+  <img src="https://img.shields.io/badge/Swiggy-orange?style=for-the-badge&logo=swiggy&logoColor=white" width="500/>
   <img src="https://img.shields.io/badge/FastAPI-Live-green?style=for-the-badge&logo=fastapi" />
   <img src="https://img.shields.io/badge/MLOps-DVC%20%7C%20MLflow-blue?style=for-the-badge" />
 </p>
