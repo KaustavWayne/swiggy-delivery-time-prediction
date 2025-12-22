@@ -1,5 +1,12 @@
 # 🚴 Swiggy Delivery Time Prediction — End-to-End MLOps System
 
+<p align="center">
+  <img src="https://img.shields.io/badge/Swiggy-orange?style=for-the-badge&logo=swiggy&logoColor=white" />
+  <img src="https://img.shields.io/badge/FastAPI-Live-green?style=for-the-badge&logo=fastapi" />
+  <img src="https://img.shields.io/badge/MLOps-DVC%20%7C%20MLflow-blue?style=for-the-badge" />
+</p>
+
+
 An end-to-end **production-grade machine learning system** that predicts food delivery time (in minutes) using real-world logistics data.  
 The project follows modern **MLOps best practices** with automated pipelines, experiment tracking, containerized inference, CI/CD, and live deployment.
 
