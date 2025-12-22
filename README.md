@@ -123,6 +123,7 @@ No manual deployment steps required.
 
 ```
 ## 📂 Project Structure
+```markdown
 
 ├── data
 │   ├── raw              # Original dataset
@@ -145,6 +146,7 @@ No manual deployment steps required.
 ├── params.yaml          # Model & pipeline parameters
 └── README.md
 
+```
 ## 🛠️ Tech Stack
 
 - **Language:** Python  
